@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-white font-sans text-gray-900;
+}
+
+@layer utilities {
+  .card-shadow {
+    @apply bg-white border border-gray-200 shadow-lg hover:shadow-2xl transition-shadow;
+  }
+  
+  .gradient-property {
+    @apply bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent;
+  }
+}
