@@ -6,27 +6,18 @@ export default function PropertyListing({ property, onClick }) {
     <motion.div
       onClick={onClick}
       className="card-shadow rounded-2xl overflow-hidden cursor-pointer group"
-      whileHover={{ y: -8 }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       viewport={{ once: true }}
     >
       <div className="relative h-64 overflow-hidden">
-        <motion.div 
-          className={`absolute inset-0 bg-gradient-to-br ${property.image}`}
-          animate={{ scale: 1 }}
-          whileHover={{ scale: 1.1 }}
-          transition={{ duration: 0.6 }}
-        />
+        <div className={`absolute inset-0 bg-gradient-to-br ${property.image} transition-transform duration-500 group-hover:scale-105`} />
         
-        <motion.div 
-          className="absolute top-4 left-4 bg-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg"
-          whileHover={{ scale: 1.05 }}
-        >
-          <Video size={16} className="text-green-600" />
-          <span className="text-sm font-semibold text-green-600">Virtual Tour</span>
-        </motion.div>
+        <div className="absolute top-4 left-4 bg-white/95 px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-md">
+          <Video size={14} className="text-emerald-700" />
+          <span className="text-xs font-semibold text-emerald-700">Virtual tour</span>
+        </div>
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
       </div>
@@ -45,13 +36,12 @@ export default function PropertyListing({ property, onClick }) {
 
         <div className="mb-4 space-y-2">
           {property.features.map((feature, i) => (
-            <motion.span 
+            <span
               key={i}
-              className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-medium inline-block mr-1"
-              whileHover={{ scale: 1.05 }}
+              className="text-xs bg-gray-100 text-gray-700 px-2.5 py-1 rounded-full font-medium inline-block mr-1"
             >
               {feature}
-            </motion.span>
+            </span>
           ))}
         </div>
 
@@ -79,15 +69,11 @@ export default function PropertyListing({ property, onClick }) {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm text-gray-600">Price</p>
-            <p className="text-2xl font-bold gradient-property">${(property.price / 1000000).toFixed(1)}M</p>
+            <p className="text-2xl font-bold text-gray-900 tabular-nums">${(property.price / 1000000).toFixed(1)}M</p>
           </div>
-          <motion.button 
-            className="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            View Details
-          </motion.button>
+          <button className="bg-emerald-600 group-hover:bg-emerald-700 text-white px-5 py-2 rounded-lg font-semibold text-sm transition-colors">
+            View details
+          </button>
         </div>
       </div>
     </motion.div>

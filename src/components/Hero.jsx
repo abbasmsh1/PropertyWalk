@@ -8,45 +8,37 @@ export default function Hero() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-green-50 via-emerald-50 to-teal-50" />
+      <div className="absolute inset-0 bg-emerald-50" />
       
-      <motion.div 
-        className="absolute inset-0"
-        animate={{ y: [0, -20, 0] }}
-        transition={{ repeat: Infinity, duration: 8 }}
-      >
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-green-200/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl" />
-      </motion.div>
 
       <div className="relative z-10 max-w-4xl mx-auto">
-        <motion.h1 
-          className="text-6xl md:text-7xl font-bold mb-6 gradient-property"
-          initial={{ opacity: 0, y: 30 }}
+        <motion.h1
+          className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-gray-900"
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.2, 0.9, 0.3, 1] }}
         >
-          Find Your Dream Home
+          The home you keep<br /><span className="text-emerald-700">coming back to.</span>
         </motion.h1>
 
-        <motion.p 
-          className="text-xl text-gray-700 mb-12"
-          initial={{ opacity: 0, y: 20 }}
+        <motion.p
+          className="text-xl text-gray-700 mb-12 max-w-xl"
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 0.12, duration: 0.5, ease: [0.2, 0.9, 0.3, 1] }}
         >
-          Explore luxury properties with 3D virtual tours and interactive floor plans
+          Luxury properties with 3D virtual tours and interactive floor plans.
         </motion.p>
 
         <motion.div 
-          className="bg-white rounded-2xl p-8 shadow-2xl"
-          initial={{ opacity: 0, y: 40, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.6, type: 'spring' }}
+          className="bg-white rounded-2xl p-8 shadow-xl border border-emerald-100"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.22, duration: 0.5, ease: [0.2, 0.9, 0.3, 1] }}
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="flex items-center gap-3">
-              <MapPin className="text-green-600" size={20} />
+              <MapPin className="text-emerald-700" size={20} />
               <input 
                 type="text" 
                 placeholder="Location" 
@@ -54,7 +46,7 @@ export default function Hero() {
               />
             </div>
             <div className="flex items-center gap-3">
-              <DollarSign className="text-green-600" size={20} />
+              <DollarSign className="text-emerald-700" size={20} />
               <select className="bg-transparent outline-none font-medium w-full">
                 <option>All Prices</option>
                 <option>Under $1M</option>
@@ -63,13 +55,9 @@ export default function Hero() {
                 <option>$5M+</option>
               </select>
             </div>
-            <motion.button 
-              className="bg-green-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Search Properties
-            </motion.button>
+            <button className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg py-3 transition-colors">
+              Search properties
+            </button>
           </div>
         </motion.div>
       </div>

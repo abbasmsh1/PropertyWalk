@@ -19,10 +19,7 @@ export default function PropertyDetail({ property, onClose }) {
         onClick={e => e.stopPropagation()}
       >
         <div className="relative h-96 overflow-hidden">
-          <motion.div 
-            className={`absolute inset-0 bg-gradient-to-br ${property.image}`}
-            animate={{ scale: 1.1 }}
-          />
+          <div className={`absolute inset-0 bg-gradient-to-br ${property.image}`} />
           
           <motion.button 
             onClick={onClose}
@@ -42,29 +39,29 @@ export default function PropertyDetail({ property, onClose }) {
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6">
+          <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-6">
             <p className="text-sm text-gray-600 mb-2">Asking Price</p>
-            <p className="text-4xl font-bold gradient-property">${(property.price / 1000000).toFixed(1)}M</p>
+            <p className="text-4xl font-bold text-emerald-800 tabular-nums">${(property.price / 1000000).toFixed(1)}M</p>
           </div>
 
           <div className="grid grid-cols-3 gap-4">
             <div className="bg-gray-50 rounded-lg p-4 text-center">
               <div className="flex justify-center mb-2">
-                <Bed className="text-green-600" />
+                <Bed className="text-emerald-700" />
               </div>
               <p className="text-2xl font-bold text-gray-900">{property.beds}</p>
               <p className="text-sm text-gray-600">Bedrooms</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-4 text-center">
               <div className="flex justify-center mb-2">
-                <Bath className="text-green-600" />
+                <Bath className="text-emerald-700" />
               </div>
               <p className="text-2xl font-bold text-gray-900">{property.baths}</p>
               <p className="text-sm text-gray-600">Bathrooms</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-4 text-center">
               <div className="flex justify-center mb-2">
-                <Ruler className="text-green-600" />
+                <Ruler className="text-emerald-700" />
               </div>
               <p className="text-2xl font-bold text-gray-900">{property.sqft.toLocaleString()}</p>
               <p className="text-sm text-gray-600">Sqft</p>
@@ -80,7 +77,7 @@ export default function PropertyDetail({ property, onClose }) {
                   className="flex items-center gap-2 text-gray-700"
                   whileHover={{ x: 4 }}
                 >
-                  <div className="w-2 h-2 bg-green-600 rounded-full" />
+                  <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full" />
                   <span>{feature}</span>
                 </motion.div>
               ))}
@@ -91,7 +88,7 @@ export default function PropertyDetail({ property, onClose }) {
             <h3 className="text-lg font-semibold mb-4 text-gray-900">Contact Agent</h3>
             <div className="space-y-3">
               <motion.button 
-                className="w-full flex items-center gap-3 bg-green-600 text-white px-6 py-3 rounded-lg font-semibold"
+                className="w-full flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-lg font-semibold justify-center transition-colors"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -99,7 +96,7 @@ export default function PropertyDetail({ property, onClose }) {
                 Schedule a Tour
               </motion.button>
               <motion.button 
-                className="w-full flex items-center gap-3 border-2 border-green-600 text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-green-50"
+                className="w-full flex items-center gap-3 border border-emerald-600 text-emerald-700 px-6 py-3 rounded-lg font-semibold justify-center hover:bg-emerald-50 transition-colors"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.95 }}
               >

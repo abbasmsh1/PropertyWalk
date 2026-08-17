@@ -14,7 +14,7 @@ const properties = [
     beds: 3,
     baths: 2,
     sqft: 2800,
-    image: 'from-blue-600 to-cyan-500',
+    image: 'from-slate-500 to-slate-700',
     features: ['Smart Home', 'City View', 'Rooftop Deck'],
     rating: 4.9,
   },
@@ -26,7 +26,7 @@ const properties = [
     beds: 5,
     baths: 4,
     sqft: 6500,
-    image: 'from-teal-600 to-green-500',
+    image: 'from-emerald-700 to-teal-900',
     features: ['Beach Access', 'Pool', 'Home Theater'],
     rating: 5.0,
   },
@@ -38,7 +38,7 @@ const properties = [
     beds: 4,
     baths: 3.5,
     sqft: 5200,
-    image: 'from-orange-600 to-red-500',
+    image: 'from-stone-500 to-stone-700',
     features: ['Ski Access', 'Fireplace', 'Mountain View'],
     rating: 4.8,
   },
@@ -50,7 +50,7 @@ const properties = [
     beds: 4,
     baths: 2.5,
     sqft: 3600,
-    image: 'from-purple-600 to-pink-500',
+    image: 'from-rose-900 to-stone-800',
     features: ['Historic', 'Backyard', 'Original Details'],
     rating: 4.7,
   },
@@ -62,7 +62,7 @@ const properties = [
     beds: 4,
     baths: 3,
     sqft: 4800,
-    image: 'from-yellow-600 to-orange-500',
+    image: 'from-amber-700 to-stone-800',
     features: ['Ocean View', 'Pool', 'Private Beach'],
     rating: 4.9,
   },
@@ -74,7 +74,7 @@ const properties = [
     beds: 2,
     baths: 2,
     sqft: 2400,
-    image: 'from-indigo-600 to-blue-500',
+    image: 'from-slate-600 to-indigo-950',
     features: ['City Center', 'Modern Amenities', '360 View'],
     rating: 4.6,
   },
@@ -89,7 +89,7 @@ export default function App() {
     : properties.filter(p => p.beds === parseInt(filter))
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen bg-gray-50">
       <Header />
       
       {selectedProperty ? (
@@ -103,25 +103,24 @@ export default function App() {
           
           <motion.section className="max-w-7xl mx-auto px-6 py-16">
             <div className="mb-12">
-              <h2 className="text-4xl font-bold mb-2 gradient-property">Featured Properties</h2>
+              <h2 className="text-4xl font-bold tracking-tight mb-2 text-gray-900">Featured properties</h2>
               <p className="text-gray-600">Explore our curated selection of luxury homes</p>
             </div>
 
             <div className="flex gap-3 mb-8">
               {['all', '2', '3', '4', '5'].map(val => (
-                <motion.button
+                <button
                   key={val}
                   onClick={() => setFilter(val)}
-                  className={`px-6 py-2 rounded-lg font-medium transition-all ${
+                  aria-pressed={filter === val}
+                  className={`px-5 py-2 rounded-full font-medium text-sm transition-colors ${
                     filter === val
-                      ? 'bg-green-600 text-white'
-                      : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-white border border-gray-300 text-gray-700 hover:border-emerald-600 hover:text-emerald-700'
                   }`}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
                 >
-                  {val === 'all' ? 'All' : `${val} Beds`}
-                </motion.button>
+                  {val === 'all' ? 'All' : `${val} beds`}
+                </button>
               ))}
             </div>
 
